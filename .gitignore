@@ -1,0 +1,10 @@
+.env
+storage/
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+# material de estudo pessoal (fica só no computador)
+docs/guia_estudo.html
+docs/Guia_de_Estudo_*.pdf
+docs/img/tela_app.jpg

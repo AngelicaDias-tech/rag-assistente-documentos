@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistente de Documentos · RAG</title>
+  <meta name="description" content="Chatbot com RAG: faça perguntas sobre seus PDFs e receba respostas com a fonte (arquivo e página).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><circle cx="11.5" cy="14" r="2.6"/><path d="m13.4 15.9 2.3 2.3"/></svg>
+      </span>
+      <div>
+        <h1>Assistente de Documentos</h1>
+        <p class="mono">chatbot com RAG · respostas com fonte</p>
+      </div>
+    </div>
+    <span class="status mono" id="status">carregando…</span>
+  </header>
+
+  <main class="layout">
+    <aside class="panel docs" aria-labelledby="docs-title">
+      <h2 id="docs-title">Documentos</h2>
+      <label class="drop" id="drop" tabindex="0">
+        <input type="file" id="fileInput" accept="application/pdf" multiple hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        <strong>Enviar PDF</strong>
+        <span>clique ou arraste aqui</span>
+      </label>
+      <p class="upload-msg mono" id="uploadMsg" role="status" aria-live="polite"></p>
+      <ul class="doc-list" id="docList"></ul>
+    </aside>
+
+    <section class="panel chat" aria-label="Conversa">
+      <div class="log" id="log" role="log" aria-live="polite">
+        <div class="empty" id="empty">
+          <h2>Pergunte sobre os seus documentos</h2>
+          <p>A resposta vem dos PDFs carregados, com o arquivo e a página de onde saiu cada informação.</p>
+          <div class="chips" id="suggestions"></div>
+        </div>
+      </div>
+      <form class="ask" id="askForm" autocomplete="off">
+        <label for="q" class="sr-only">Sua pergunta</label>
+        <input id="q" maxlength="1000" placeholder="Ex.: Quantos dias de férias eu tenho?">
+        <button type="submit" aria-label="Perguntar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z"/></svg>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
