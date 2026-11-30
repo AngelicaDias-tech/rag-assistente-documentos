@@ -176,7 +176,7 @@ Os documentos em `data/exemplos` são **fictícios**, criados só para demonstra
 
 ## Autora
 
-**Angelica Dias de Oliveira**, Software Engineer em transição para Engenharia de Dados & IA.
+**Angelica Dias de Oliveira**, Software Engineer Full Stack, aprendendo Engenharia de Dados & IA.
 [Portfólio](https://angelicadias-portfolio.pages.dev) · [LinkedIn](https://www.linkedin.com/in/angelica-dias-oliveira/) · [GitHub](https://github.com/AngelicaDias-tech)
 
 Licença MIT.
