@@ -40,16 +40,16 @@ Um chatbot comum (como o ChatGPT) **não conhece esses documentos** e pode **inv
 ## Como funciona
 
 ```mermaid
-flowchart LR
-    subgraph I["1. Ingestão (quando um PDF é enviado)"]
-        A[PDF] --> B[Texto por página<br/>pypdf] --> C[Trechos de ~400 caracteres<br/>com sobreposição] --> D[Embeddings<br/>fastembed] --> E[(ChromaDB)]
+flowchart TB
+    subgraph I["1. Ingestão: quando um PDF é enviado"]
+        direction LR
+        A[PDF] --> B[Texto por página<br/>pypdf] --> C[Trechos de ~400<br/>caracteres] --> D[Embeddings<br/>fastembed] --> E[(ChromaDB)]
     end
-    subgraph P["2. Pergunta"]
-        Q[Pergunta] --> F[Embedding] --> G{Busca os 4 trechos<br/>mais parecidos}
-        G -- "similaridade abaixo de 0,30" --> N[Não encontrei]
-        G --> H[Prompt: regras + trechos + pergunta] --> L[Claude] --> R[Resposta com citações 1, 2...]
+    subgraph P["2. Pergunta: a cada mensagem"]
+        direction LR
+        Q[Pergunta] --> F[Embedding] --> G{Busca os 4<br/>mais parecidos} --> H[Prompt:<br/>regras + trechos] --> L[Claude] --> R[Resposta com<br/>citações]
     end
-    E -.-> G
+    I --> P
 ```
 
 Em texto:
